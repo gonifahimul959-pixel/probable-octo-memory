@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, Shreyoshi! ✨</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,800;1,500;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ivory: '#FFFBF5',
+                        terracotta: '#D96B52',
+                        terracottaDark: '#B8523B',
+                        charcoal: '#1F1A18',
+                        gold: '#E6A935',
+                        creamCard: '#FFF6EB',
+                        blush: '#F9E6DF'
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Base Styling & Smooth Transitions */
+        body {
+            background-color: #FFFBF5;
+            color: #1F1A18;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Subtle Warm Mesh Background */
+        .ambient-bg {
+            background-image: 
+                radial-gradient(at 15% 15%, rgba(230, 169, 53, 0.14) 0px, transparent 50%),
+                radial-gradient(at 85% 20%, rgba(217, 107, 82, 0.14) 0px, transparent 50%),
+                radial-gradient(at 50% 85%, rgba(249, 230, 223, 0.55) 0px, transparent 60%);
+            background-attachment: fixed;
+        }
+
+        /* Page Routing Views */
+        .page-section {
+            display: none;
+            opacity: 0;
+            transform: translateY(14px);
+            transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .page-section.active {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Glassmorphism Cards */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.72);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(217, 107, 82, 0.18);
+            box-shadow: 0 12px 35px -10px rgba(31, 26, 24, 0.08);
+        }
+
+        /* Candle Flame Animation */
+        @keyframes flicker {
+            0%, 100% { transform: scale(1) rotate(-2deg); opacity: 1; }
+            25% { transform: scale(1.06, 0.96) rotate(2deg); opacity: 0.92; }
+            50% { transform: scale(0.95, 1.05) rotate(-1deg); opacity: 1; }
+            75% { transform: scale(1.04, 0.98) rotate(3deg); opacity: 0.95; }
+        }
+        .candle-flame {
+            transform-origin: bottom center;
+            animation: flicker 1.4s infinite ease-in-out;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+        .candle-flame.blown-out {
+            opacity: 0;
+            transform: scale(0.1);
+            animation: none;
+        }
+
+        /* Smoke Puff Animation */
+        @keyframes smokeRise {
+            0% { opacity: 0.85; transform: translateY(0) scale(0.6); }
+            100% { opacity: 0; transform: translateY(-28px) scale(1.8); }
+        }
+        .smoke-puff {
+            opacity: 0;
+            pointer-events: none;
+        }
+        .smoke-puff.active {
+            animation: smokeRise 1.6s ease-out forwards;
+        }
+
+        /* Polaroid Card Styling */
+        .polaroid {
+            background: #FFFFFF;
+            padding: 14px 14px 22px 14px;
+            border-radius: 16px;
+            box-shadow: 0 14px 32px -8px rgba(31, 26, 24, 0.14);
+            border: 1px solid rgba(230, 169, 53, 0.22);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+        }
+        .polaroid:hover {
+            transform: translateY(-8px) rotate(0deg) scale(1.02) !important;
+            box-shadow: 0 22px 44px -10px rgba(217, 107, 82, 0.24);
+            z-index: 10;
+        }
+
+        /* Rotate Image 2 if landscape sideways selfie needs upright portrait framing */
+        .upright-selfie {
+            transform: rotate(-90deg) scale(1.36);
+            object-position: center;
+        }
+
+        /* 3D Flip Card Styling for Page 3 */
+        .flip-card {
+            perspective: 1000px;
+            height: 220px;
+            cursor: pointer;
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.65s cubic-bezier(0.4, 0.2, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 20px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+
+        /* Wax Seal Pulse */
+        @keyframes pulseGold {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(217, 107, 82, 0.45); }
+            50% { box-shadow: 0 0 0 14px rgba(217, 107, 82, 0); }
+        }
+        .wax-seal-btn {
+            animation: pulseGold 2.4s infinite;
+        }
+
+        /* Envelope Open Transition */
+        .letter-paper {
+            max-height: 0;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: max-height 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.7s ease, transform 0.7s ease;
+        }
+        .letter-paper.open {
+            max-height: 2000px;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Floating Shimmer Text */
+        .shimmer-text {
+            background: linear-gradient(90deg, #D96B52 0%, #E6A935 50%, #D96B52 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmerFlow 4s linear infinite;
+        }
+        @keyframes shimmerFlow {
+            to { background-position: 200% center; }
+        }
+    </style>
+</head>
+<body class="ambient-bg min-h-screen flex flex-col justify-between selection:bg-terracotta selection:text-white">
+
+    <!-- Fullscreen Confetti & Fireworks Canvas -->
+    <canvas id="fxCanvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+
+    <!-- Floating Top Navigation Bar -->
+    <header class="sticky top-3 z-40 px-4 sm:px-6 max-w-4xl mx-auto w-full">
+        <nav class="glass-card rounded-full px-3 py-2 sm:px-5 sm:py-2.5 flex items-center justify-between gap-1 sm:gap-2">
+            <!-- Brand / Monogram -->
+            <button onclick="navigateTo('home')" class="flex items-center gap-2 pl-2 pr-2 py-1 rounded-full hover:bg-blush/50 transition text-left">
+                <span class="w-7 h-7 rounded-full bg-terracotta text-white font-serif font-bold text-sm flex items-center justify-center shadow-sm">S</span>
+                <span class="font-serif font-bold text-sm sm:text-base tracking-tight hidden xs:inline">Shreyoshi</span>
+            </button>
+
+            <!-- Navigation Links -->
+            <div class="flex items-center gap-1 sm:gap-2 overflow-x-auto no-scrollbar">
+                <button data-nav="home" onclick="navigateTo('home')" class="nav-pill px-3 py-1.5 sm:px-4 sm:py-2 rounded-full text-xs sm:text-sm font-semibold transition-all bg-terracotta text-white shadow-sm">
+                    1. Celebrate
+                </button>
+                <button data-nav="memories" onclick="navigateTo('memories')" class="nav-pill px-3 py-1.5 sm:px-4 sm:py-2 rounded-full text-xs sm:text-sm font-semibold transition-all text-charcoal/75 hover:text-charcoal hover:bg-blush/60">
+                    2. Memories
+                </button>
+                <button data-nav="capsule" onclick="navigateTo('capsule')" class="nav-pill px-3 py-1.5 sm:px-4 sm:py-2 rounded-full text-xs sm:text-sm font-semibold transition-all text-charcoal/75 hover:text-charcoal hover:bg-blush/60">
+                    3. Capsule
+                </button>
+                <button data-nav="letter" onclick="navigateTo('letter')" class="nav-pill px-3 py-1.5 sm:px-4 sm:py-2 rounded-full text-xs sm:text-sm font-semibold transition-all text-charcoal/75 hover:text-charcoal hover:bg-blush/60">
+                    4. Letter
+                </button>
+            </div>
+
+            <!-- Quick Confetti Trigger -->
+            <button onclick="burstConfetti()" title="Throw Confetti!" class="p-2 rounded-full bg-gold/20 hover:bg-gold/35 text-charcoal transition active:scale-90 flex-shrink-0" aria-label="Celebrate with confetti">
+                <i data-lucide="sparkles" class="w-4 h-4 text-terracotta"></i>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Main Multi-Page Content Container -->
+    <main class="flex-grow max-w-5xl mx-auto w-full px-4 sm:px-6 pt-8 pb-20">
+
+        <!-- ========================================================= -->
+        <!-- PAGE 1: HERO & INTERACTIVE BIRTHDAY CAKE                  -->
+        <!-- ========================================================= -->
+        <section id="page-home" class="page-section active">
+            <div class="text-center max-w-2xl mx-auto mt-2 sm:mt-6">
+                <!-- Editorial Eyebrow Pill -->
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blush border border-terracotta/20 text-terracotta text-xs sm:text-sm font-semibold tracking-wide uppercase mb-5 shadow-xs">
+                    <i data-lucide="party-popper" class="w-4 h-4"></i>
+                    <span>A Special Celebration From Fahim</span>
+                </div>
+
+                <!-- Main Display Title -->
+                <h1 class="font-serif text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight leading-[1.08] text-charcoal mb-5">
+                    Happy Birthday, <br>
+                    <span class="shimmer-text italic">Shreyoshi</span> ✨
+                </h1>
+
+                <p class="text-base sm:text-lg text-charcoal/80 leading-relaxed max-w-xl mx-auto mb-8">
+                    Here’s to an old friend who makes every hangout effortless, every laugh louder, and every memory worth keeping. Make a wish before we take a walk down memory lane!
+                </p>
+            </div>
+
+            <!-- Interactive Birthday Cake Experience Card -->
+            <div class="glass-card rounded-3xl p-6 sm:p-10 max-w-xl mx-auto text-center relative overflow-hidden">
+                <div class="absolute -top-12 -right-12 w-36 h-36 bg-gold/15 rounded-full blur-2xl pointer-events-none"></div>
+                <div class="absolute -bottom-12 -left-12 w-36 h-36 bg-terracotta/15 rounded-full blur-2xl pointer-events-none"></div>
+
+                <p id="wishPromptText" class="text-xs sm:text-sm font-semibold uppercase tracking-widest text-terracotta mb-2">
+                    Close your eyes & make a wish
+                </p>
+                <h2 id="cakeStatusHeading" class="font-serif text-2xl sm:text-3xl font-bold text-charcoal mb-6">
+                    Tap the candles to blow them out!
+                </h2>
+
+                <!-- Illustrated Custom SVG Birthday Cake -->
+                <div id="cakeContainer" onclick="blowOutCandles()" class="relative w-64 h-60 mx-auto cursor-pointer select-none group transition-transform duration-300 hover:scale-105" role="button" tabindex="0" aria-label="Interactive Birthday Cake">
+                    <svg viewBox="0 0 260 240" class="w-full h-full drop-shadow-md">
+                        <!-- Plate -->
+                        <ellipse cx="130" cy="215" rx="112" ry="16" fill="#F2E3D5" />
+                        <ellipse cx="130" cy="212" rx="102" ry="12" fill="#FFFDF9" />
+
+                        <!-- Bottom Cake Tier -->
+                        <rect x="45" y="148" width="170" height="62" rx="14" fill="#E88D72" />
+                        <path d="M45 162 Q66 178 88 162 T130 162 T172 162 T215 162 L215 148 Q215 148 201 148 L59 148 Q45 148 45 148 Z" fill="#FFF8EE" />
+                        <!-- Decorative Gold Dots -->
+                        <circle cx="72" cy="186" r="3.5" fill="#E6A935" />
+                        <circle cx="101" cy="186" r="3.5" fill="#FFF8EE" />
+                        <circle cx="130" cy="186" r="3.5" fill="#E6A935" />
+                        <circle cx="159" cy="186" r="3.5" fill="#FFF8EE" />
+                        <circle cx="188" cy="186" r="3.5" fill="#E6A935" />
+
+                        <!-- Top Cake Tier -->
+                        <rect x="70" y="96" width="120" height="54" rx="12" fill="#D96B52" />
+                        <path d="M70 110 Q85 124 100 110 T130 110 T160 110 T190 110 L190 96 L70 96 Z" fill="#FFFDF9" />
+                        
+                        <!-- Berries / Gold Pearls on Top -->
+                        <circle cx="84" cy="95" r="5" fill="#E6A935" />
+                        <circle cx="176" cy="95" r="5" fill="#E6A935" />
+
+                        <!-- Candle 1 (Left) -->
+                        <rect x="93" y="56" width="10" height="40" rx="4" fill="#FFF8EE" stroke="#E6A935" stroke-width="1.5" />
+                        <line x1="98" y1="50" x2="98" y2="56" stroke="#1F1A18" stroke-width="2" />
+                        <g class="candle-flame" id="flame-1">
+                            <path d="M98 26 C105 36 105 46 98 50 C91 46 91 36 98 26 Z" fill="#E6A935" />
+                            <path d="M98 33 C101 39 101 45 98 48 C95 45 95 39 98 33 Z" fill="#FFF8EE" />
+                        </g>
+                        <circle class="smoke-puff" id="smoke-1" cx="98" cy="44" r="6" fill="#CBD5E1" />
+
+                        <!-- Candle 2 (Center) -->
+                        <rect x="125" y="48" width="10" height="48" rx="4" fill="#F9E6DF" stroke="#D96B52" stroke-width="1.5" />
+                        <line x1="130" y1="42" x2="130" y2="48" stroke="#1F1A18" stroke-width="2" />
+                        <g class="candle-flame" id="flame-2">
+                            <path d="M130 18 C137 28 137 38 130 42 C123 38 123 28 130 18 Z" fill="#E6A935" />
+                            <path d="M130 25 C133 31 133 37 130 40 C127 37 127 31 130 25 Z" fill="#FFF8EE" />
+                        </g>
+                        <circle class="smoke-puff" id="smoke-2" cx="130" cy="36" r="7" fill="#CBD5E1" />
+
+                        <!-- Candle 3 (Right) -->
+                        <rect x="157" y="56" width="10" height="40" rx="4" fill="#FFF8EE" stroke="#E6A935" stroke-width="1.5" />
+                        <line x1="162" y1="50" x2="162" y2="56" stroke="#1F1A18" stroke-width="2" />
+                        <g class="candle-flame" id="flame-3">
+                            <path d="M162 26 C169 36 169 46 162 50 C155 46 155 36 162 26 Z" fill="#E6A935" />
+                            <path d="M162 33 C165 39 165 45 162 48 C159 45 159 39 162 33 Z" fill="#FFF8EE" />
+                        </g>
+                        <circle class="smoke-puff" id="smoke-3" cx="162" cy="44" r="6" fill="#CBD5E1" />
+                    </svg>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="mt-4 flex flex-wrap items-center justify-center gap-3">
+                    <button id="blowCandlesBtn" onclick="blowOutCandles()" class="px-6 py-3 rounded-full bg-terracotta hover:bg-terracottaDark text-white font-semibold text-sm sm:text-base shadow-md hover:shadow-lg transition-all active:scale-95 flex items-center gap-2">
+                        <i data-lucide="wind" class="w-4 h-4"></i>
+                        <span>Make a Wish & Blow Candles</span>
+                    </button>
+                    <button id="relightBtn" onclick="relightCandles()" class="hidden px-5 py-3 rounded-full bg-blush hover:bg-terracotta/15 text-terracotta font-semibold text-sm transition-all">
+                        Relight Candles
+                    </button>
+                </div>
+            </div>
+
+            <!-- Next Page CTA -->
+            <div class="mt-10 text-center">
+                <button onclick="navigateTo('memories')" class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-charcoal hover:bg-charcoal/90 text-ivory font-semibold text-sm sm:text-base shadow-lg hover:shadow-xl transition-all group">
+                    <span>Start the Journey: Our Memories</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- PAGE 2: OUR MEMORIES (PHOTO GALLERY & STORY MODE)         -->
+        <!-- ========================================================= -->
+        <section id="page-memories" class="page-section">
+            <div class="text-center max-w-2xl mx-auto mb-8">
+                <span class="text-xs font-bold uppercase tracking-widest text-terracotta">Chapter 02 • Snapshots in Time</span>
+                <h2 class="font-serif text-3xl sm:text-5xl font-bold text-charcoal mt-2 mb-3">
+                    Our Favorite Moments
+                </h2>
+                <p class="text-sm sm:text-base text-charcoal/75">
+                    From festive ethnic fits to chaotic night selfies and casual catch-ups—some snapshots of a friendship that never gets old.
+                </p>
+
+                <!-- View Switcher: Scrapbook vs Story Mode -->
+                <div class="inline-flex items-center p-1 rounded-full bg-blush/80 border border-terracotta/15 mt-5">
+                    <button id="btnScrapbookView" onclick="setGalleryMode('scrapbook')" class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-white text-charcoal shadow-xs transition">
+                        Polaroid Scrapbook
+                    </button>
+                    <button id="btnStoryView" onclick="setGalleryMode('story')" class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-charcoal/70 hover:text-charcoal transition">
+                        Story Slideshow
+                    </button>
+                </div>
+            </div>
+
+            <!-- MODE A: Polaroid Scrapbook Grid -->
+            <div id="scrapbookContainer" class="grid grid-cols-1 md:grid-cols-3 gap-7 sm:gap-8 items-start mt-4">
+                
+                <!-- Photo 1: Festive Traditional Attire -->
+                <div onclick="openLightbox(0)" class="polaroid cursor-pointer md:-rotate-2 group">
+                    <div class="relative aspect-[3/4] w-full rounded-xl overflow-hidden bg-blush">
+                        <img src="1000171426.jpg" alt="Fahim and Shreyoshi dressed in traditional festive attire" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" onerror="this.src='https://placehold.co/600x800/F9E6DF/D96B52?text=Festive+Vibes'">
+                        <div class="absolute top-3 right-3 bg-white/85 backdrop-blur-xs p-2 rounded-full opacity-0 group-hover:opacity-100 transition">
+                            <i data-lucide="maximize-2" class="w-4 h-4 text-charcoal"></i>
+                        </div>
+                    </div>
+                    <div class="pt-4 px-1">
+                        <div class="flex items-center justify-between text-xs text-terracotta font-semibold uppercase tracking-wider mb-1">
+                            <span>Memory #01</span>
+                            <span>Festive Day</span>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-charcoal">Dressed to Impress ✨</h3>
+                        <p class="text-sm text-charcoal/75 mt-1.5 leading-relaxed">
+                            Maroon kurta & that gorgeous teal saree—easily one of our sharpest, best-dressed moments together.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Photo 2: Funny Ski Mask Night Selfie -->
+                <div onclick="openLightbox(1)" class="polaroid cursor-pointer md:rotate-1 md:mt-6 group">
+                    <div class="relative aspect-[3/4] w-full rounded-xl overflow-hidden bg-charcoal flex items-center justify-center">
+                        <img src="1000171424.jpg" alt="Funny ski-mask filter night selfie" class="w-full h-full object-cover upright-selfie transition-transform duration-500" onerror="this.src='https://placehold.co/600x800/1F1A18/E6A935?text=Partners+in+Crime'">
+                        <div class="absolute top-3 right-3 bg-white/85 backdrop-blur-xs p-2 rounded-full opacity-0 group-hover:opacity-100 transition z-10">
+                            <i data-lucide="maximize-2" class="w-4 h-4 text-charcoal"></i>
+                        </div>
+                    </div>
+                    <div class="pt-4 px-1">
+                        <div class="flex items-center justify-between text-xs text-terracotta font-semibold uppercase tracking-wider mb-1">
+                            <span>Memory #02</span>
+                            <span>Pure Chaos</span>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-charcoal">Partners in Crime 🥷</h3>
+                        <p class="text-sm text-charcoal/75 mt-1.5 leading-relaxed">
+                            Proof that no matter how serious life gets, five minutes with you turns into unfiltered comedy.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Photo 3: Casual Daytime Hangout Selfie -->
+                <div onclick="openLightbox(2)" class="polaroid cursor-pointer md:-rotate-1 group">
+                    <div class="relative aspect-[3/4] w-full rounded-xl overflow-hidden bg-blush">
+                        <img src="1000171425.jpg" alt="Casual daytime selfie together" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" onerror="this.src='https://placehold.co/600x800/F9E6DF/D96B52?text=Good+Times'">
+                        <div class="absolute top-3 right-3 bg-white/85 backdrop-blur-xs p-2 rounded-full opacity-0 group-hover:opacity-100 transition">
+                            <i data-lucide="maximize-2" class="w-4 h-4 text-charcoal"></i>
+                        </div>
+                    </div>
+                    <div class="pt-4 px-1">
+                        <div class="flex items-center justify-between text-xs text-terracotta font-semibold uppercase tracking-wider mb-1">
+                            <span>Memory #03</span>
+                            <span>Golden Hour</span>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-charcoal">Genuine Smiles ☀️</h3>
+                        <p class="text-sm text-charcoal/75 mt-1.5 leading-relaxed">
+                            No special occasion needed—just good conversations, familiar company, and effortless friendship.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- MODE B: Interactive Story Slideshow -->
+            <div id="storyContainer" class="hidden max-w-md mx-auto mt-4">
+                <div class="glass-card rounded-3xl p-4 sm:p-5 relative">
+                    <!-- Progress Bars -->
+                    <div class="grid grid-cols-3 gap-2 mb-4">
+                        <div class="h-1.5 rounded-full bg-charcoal/15 overflow-hidden">
+                            <div id="story-bar-0" class="h-full bg-terracotta transition-all duration-300 w-full"></div>
+                        </div>
+                        <div class="h-1.5 rounded-full bg-charcoal/15 overflow-hidden">
+                            <div id="story-bar-1" class="h-full bg-terracotta transition-all duration-300 w-0"></div>
+                        </div>
+                        <div class="h-1.5 rounded-full bg-charcoal/15 overflow-hidden">
+                            <div id="story-bar-2" class="h-full bg-terracotta transition-all duration-300 w-0"></div>
+                        </div>
+                    </div>
+
+                    <!-- Story Image Frame -->
+                    <div class="relative aspect-[3/4] w-full rounded-2xl overflow-hidden bg-charcoal">
+                        <img id="storyImage" src="1000171426.jpg" alt="Memory Story" class="w-full h-full object-cover transition-all duration-300">
+                        <!-- Gradient Caption Overlay -->
+                        <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/45 to-transparent p-5 text-white">
+                            <span id="storyBadge" class="inline-block px-2.5 py-0.5 rounded-full bg-terracotta text-[11px] font-bold uppercase tracking-wider mb-2">Memory #01</span>
+                            <h3 id="storyTitle" class="font-serif text-2xl font-bold">Dressed to Impress ✨</h3>
+                            <p id="storyCaption" class="text-xs sm:text-sm text-white/85 mt-1">Maroon kurta & that gorgeous teal saree—easily one of our sharpest, best-dressed moments together.</p>
+                        </div>
+
+                        <!-- Tap Left / Right Controls -->
+                        <button onclick="prevStory()" class="absolute inset-y-0 left-0 w-1/3 flex items-center justify-start pl-3 opacity-0 hover:opacity-100 transition" aria-label="Previous Memory">
+                            <span class="p-2 rounded-full bg-white/80 text-charcoal shadow"><i data-lucide="chevron-left" class="w-5 h-5"></i></span>
+                        </button>
+                        <button onclick="nextStory()" class="absolute inset-y-0 right-0 w-1/3 flex items-center justify-end pr-3 opacity-0 hover:opacity-100 transition" aria-label="Next Memory">
+                            <span class="p-2 rounded-full bg-white/80 text-charcoal shadow"><i data-lucide="chevron-right" class="w-5 h-5"></i></span>
+                        </button>
+                    </div>
+
+                    <!-- Bottom Controls -->
+                    <div class="flex items-center justify-between mt-4">
+                        <button onclick="prevStory()" class="px-4 py-2 rounded-full bg-blush text-charcoal text-xs font-semibold hover:bg-terracotta/15 transition">← Prev</button>
+                        <span id="storyCounter" class="text-xs font-semibold text-charcoal/60">1 of 3</span>
+                        <button onclick="nextStory()" class="px-4 py-2 rounded-full bg-terracotta text-white text-xs font-semibold hover:bg-terracottaDark transition">Next →</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Page Navigation Footer -->
+            <div class="mt-12 flex items-center justify-between max-w-xl mx-auto">
+                <button onclick="navigateTo('home')" class="px-5 py-2.5 rounded-full border border-charcoal/20 text-charcoal/80 hover:bg-blush/50 text-sm font-semibold transition">
+                    ← Back
+                </button>
+                <button onclick="navigateTo('capsule')" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-charcoal hover:bg-charcoal/90 text-ivory font-semibold text-sm shadow-md transition group">
+                    <span>Next: Friendship Capsule</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- PAGE 3: FRIENDSHIP TIME CAPSULE & MEMORY JAR              -->
+        <!-- ========================================================= -->
+        <section id="page-capsule" class="page-section">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="text-xs font-bold uppercase tracking-widest text-terracotta">Chapter 03 • Appreciation Post</span>
+                <h2 class="font-serif text-3xl sm:text-5xl font-bold text-charcoal mt-2 mb-3">
+                    Reasons You’re an Icon
+                </h2>
+                <p class="text-sm sm:text-base text-charcoal/75">
+                    Tap each card to flip it over, and pull a random note from our virtual friendship jar!
+                </p>
+            </div>
+
+            <!-- 4 Interactive Flip Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-12">
+                <!-- Card 1 -->
+                <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front glass-card">
+                            <div class="w-12 h-12 rounded-2xl bg-terracotta/15 text-terracotta flex items-center justify-center mb-3">
+                                <i data-lucide="crown" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="font-serif text-xl font-bold text-charcoal">Effortless Grace</h3>
+                            <span class="text-xs text-terracotta font-medium mt-2">Tap to reveal →</span>
+                        </div>
+                        <div class="flip-card-back bg-terracotta text-white shadow-lg">
+                            <p class="text-sm leading-relaxed font-medium">
+                                 Jo bhi ho tu sundar hai kyuki tu meri dost hai na isliye.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front glass-card">
+                            <div class="w-12 h-12 rounded-2xl bg-gold/20 text-amber-700 flex items-center justify-center mb-3">
+                                <i data-lucide="laugh" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="font-serif text-xl font-bold text-charcoal">Unmatched Humor</h3>
+                            <span class="text-xs text-terracotta font-medium mt-2">Tap to reveal →</span>
+                        </div>
+                        <div class="flip-card-back bg-charcoal text-ivory shadow-lg">
+                            <p class="text-sm leading-relaxed font-medium">
+                                Kabhi kabar pata nhi pagal jaisa hasne lag jata hai humdono hehehehhehe
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front glass-card">
+                            <div class="w-12 h-12 rounded-2xl bg-terracotta/15 text-terracotta flex items-center justify-center mb-3">
+                                <i data-lucide="heart-handshake" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="font-serif text-xl font-bold text-charcoal">True Old Friend</h3>
+                            <span class="text-xs text-terracotta font-medium mt-2">Tap to reveal →</span>
+                        </div>
+                        <div class="flip-card-back bg-terracotta text-white shadow-lg">
+                            <p class="text-sm leading-relaxed font-medium">
+                                Cahe kuch bhi ho jaye jitna bhi lafra ho tu mere se pyaar to karta hai ik you care and so do I wuiiiii.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front glass-card">
+                            <div class="w-12 h-12 rounded-2xl bg-gold/20 text-amber-700 flex items-center justify-center mb-3">
+                                <i data-lucide="sun" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="font-serif text-xl font-bold text-charcoal">Pagal pana</h3>
+                            <span class="text-xs text-terracotta font-medium mt-2">Tap to reveal →</span>
+                        </div>
+                        <div class="flip-card-back bg-charcoal text-ivory shadow-lg">
+                            <p class="text-sm leading-relaxed font-medium">
+                                Tu pagal hai me bhi hu isliye dono.dost hai gawar.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Memory Jar Widget -->
+            <div class="glass-card rounded-3xl p-6 sm:p-9 max-w-2xl mx-auto text-center">
+                <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-gold/20 text-terracotta mb-4">
+                    <i data-lucide="jar" class="w-7 h-7"></i>
+                </div>
+                <h3 class="font-serif text-2xl sm:text-3xl font-bold text-charcoal mb-2">
+                    The Friendship Memory Jar
+                </h3>
+                <p class="text-sm text-charcoal/70 mb-6">
+                    Click the button below to pull a folded note out of the jar!
+                </p>
+
+                <!-- Note Display Box -->
+                <div id="jarNoteDisplay" class="min-h-[110px] rounded-2xl bg-creamCard border border-dashed border-terracotta/40 p-5 flex items-center justify-center transition-all duration-300 mb-6">
+                    <p id="jarNoteText" class="font-serif italic text-lg sm:text-xl text-charcoal/85">
+                        “Click below to unfold your first birthday note...”
+                    </p>
+                </div>
+
+                <button onclick="pullMemoryNote()" class="px-6 py-3 rounded-full bg-terracotta hover:bg-terracottaDark text-white font-semibold text-sm sm:text-base shadow-md hover:shadow-lg transition active:scale-95 inline-flex items-center gap-2">
+                    <i data-lucide="sparkles" class="w-4 h-4"></i>
+                    <span>Pull a Note from the Jar</span>
+                </button>
+            </div>
+
+            <!-- Page Navigation Footer -->
+            <div class="mt-12 flex items-center justify-between max-w-xl mx-auto">
+                <button onclick="navigateTo('memories')" class="px-5 py-2.5 rounded-full border border-charcoal/20 text-charcoal/80 hover:bg-blush/50 text-sm font-semibold transition">
+                    ← Memories
+                </button>
+                <button onclick="navigateTo('letter')" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-charcoal hover:bg-charcoal/90 text-ivory font-semibold text-sm shadow-md transition group">
+                    <span>Final Page: Birthday Letter</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- PAGE 4: WAX-SEALED BIRTHDAY LETTER & FIREWORKS FINALE     -->
+        <!-- ========================================================= -->
+        <section id="page-letter" class="page-section">
+            <div class="text-center max-w-2xl mx-auto mb-8">
+                <span class="text-xs font-bold uppercase tracking-widest text-terracotta">Chapter 04 • For Shreyoshi</span>
+                <h2 class="font-serif text-3xl sm:text-5xl font-bold text-charcoal mt-2 mb-3">
+                    A Birthday Note For You
+                </h2>
+                <p class="text-sm sm:text-base text-charcoal/75">
+                    Tap the wax seal below to break it open and read your birthday wish.
+                </p>
+            </div>
+
+            <!-- Interactive Envelope Container -->
+            <div class="max-w-2xl mx-auto">
+                <div id="envelopeCard" class="glass-card rounded-3xl p-6 sm:p-10 text-center relative transition-all duration-500">
+                    
+                    <!-- Closed Envelope Header & Wax Seal -->
+                    <div id="sealPrompt" class="py-6">
+                        <div class="mb-6">
+                            <p class="font-serif italic text-xl text-charcoal/80">To: Shreyoshi ✨</p>
+                            <p class="text-xs uppercase tracking-widest text-charcoal/50 mt-1">From: Fahim</p>
+                        </div>
+
+                        <button onclick="openEnvelope()" class="wax-seal-btn w-24 h-24 rounded-full bg-gradient-to-br from-terracotta to-terracottaDark text-ivory mx-auto flex flex-col items-center justify-center shadow-xl hover:scale-105 transition-transform cursor-pointer border-4 border-gold/40" aria-label="Open Birthday Letter">
+                            <span class="font-serif font-bold text-2xl tracking-wider">S</span>
+                            <span class="text-[10px] uppercase tracking-widest opacity-90 mt-0.5">Tap Seal</span>
+                        </button>
+                    </div>
+
+                    <!-- Unfolded Letter Content -->
+                    <div id="letterContent" class="letter-paper text-left">
+                        <div class="border-b border-terracotta/20 pb-4 mb-6 flex items-center justify-between">
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-widest text-terracotta">Birthday Edition</span>
+                                <h3 class="font-serif text-2xl sm:text-3xl font-bold text-charcoal mt-1">Billu,</h3>
+                            </div>
+                            <span class="text-2xl">🎂</span>
+                        </div>
+
+                        <div class="space-y-4 text-charcoal/85 text-base sm:text-lg leading-relaxed font-sans">
+                            <p>
+                                Happy birthday billu ❤️🫂. Yaar sorry tere se baat kam hota hai aajkal. Yk yaar thori dikkate. Tera birthday yaad hai mujhe dw and yeah sorry bandi ka wajarse tere se baat nhi kar pata but tu mera bhai mera vey good dost isliye i talk to you because you were with me at my lowest abhi to parhai kar raha hu kal exam hai na isliye. Dekhte dekhte bare ho gya yaar. Kaha me class 8 me tha aur tu 7 me, merako tere pe crush tha kaha abhi me class 10 me tu class 9 me mera school se nikalne ka he time ho gya, 1 month me nhi rahunga school me January ko farewell hai. Dw school ata rahunga 1-2 saal. Wishing you a very very happy birthday and lots of love from my side and thanks for everything. Ha mujhe party chaiye kal de dio chup chap huihuihuihui.
+                            </p>
+                            <p class="pt-3 font-serif italic text-xl text-charcoal">
+                                Wishing you the happiest birthday once again, <br>
+                                <span class="not-italic font-bold text-terracotta">Tera sabse acha dost fahim heheheh✨</span>
+                            </p>
+                        </div>
+
+                        <!-- Finale Celebration Buttons -->
+                        <div class="mt-8 pt-6 border-t border-terracotta/20 flex flex-wrap items-center justify-center gap-3">
+                            <button onclick="launchFireworksShow()" class="px-6 py-3 rounded-full bg-terracotta hover:bg-terracottaDark text-white font-semibold text-sm sm:text-base shadow-md hover:shadow-lg transition active:scale-95 flex items-center gap-2">
+                                <i data-lucide="flame" class="w-4 h-4 text-gold"></i>
+                                <span>Launch Birthday Fireworks 🎆</span>
+                            </button>
+                            <button onclick="burstConfetti()" class="px-5 py-3 rounded-full bg-blush hover:bg-terracotta/15 text-charcoal font-semibold text-sm transition flex items-center gap-2">
+                                <i data-lucide="party-popper" class="w-4 h-4 text-terracotta"></i>
+                                <span>More Confetti</span>
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Back to Start -->
+            <div class="mt-10 text-center">
+                <button onclick="navigateTo('home')" class="text-sm font-semibold text-charcoal/70 hover:text-terracotta transition">
+                    ↺ Replay Celebration from Page 1
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Fullscreen Photo Lightbox Modal -->
+    <div id="lightboxModal" onclick="closeLightbox()" class="fixed inset-0 z-50 bg-charcoal/90 backdrop-blur-md hidden items-center justify-center p-4 sm:p-8">
+        <div onclick="event.stopPropagation()" class="relative max-w-lg w-full bg-white rounded-3xl p-4 sm:p-5 shadow-2xl">
+            <button onclick="closeLightbox()" class="absolute -top-3 -right-3 w-10 h-10 rounded-full bg-terracotta text-white flex items-center justify-center shadow-lg hover:scale-105 transition" aria-label="Close modal">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <div class="aspect-[3/4] w-full rounded-2xl overflow-hidden bg-charcoal flex items-center justify-center">
+                <img id="lightboxImg" src="" alt="Full Memory" class="w-full h-full object-cover">
+            </div>
+            <div class="pt-4 px-1 text-center">
+                <h4 id="lightboxTitle" class="font-serif text-2xl font-bold text-charcoal"></h4>
+                <p id="lightboxDesc" class="text-sm text-charcoal/75 mt-1"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Subtle Footer -->
+    <footer class="text-center py-6 px-4 text-xs text-charcoal/55 border-t border-charcoal/5">
+        Crafted with good memories & warm wishes for Shreyoshi’s Birthday • From Fahim ✨
+    </footer>
+
+    <!-- Interactive JavaScript Logic -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // ---------------------------------------------------------
+        // 1. MULTI-PAGE SPA NAVIGATION
+        // ---------------------------------------------------------
+        function navigateTo(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page-section').forEach(sec => {
+                sec.classList.remove('active');
+            });
+
+            // Show target page
+            const target = document.getElementById(`page-${pageId}`);
+            if (target) {
+                target.classList.add('active');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            // Update active navigation pill styling
+            document.querySelectorAll('.nav-pill').forEach(pill => {
+                if (pill.dataset.nav === pageId) {
+                    pill.classList.remove('text-charcoal/75', 'hover:text-charcoal', 'hover:bg-blush/60');
+                    pill.classList.add('bg-terracotta', 'text-white', 'shadow-sm');
+                } else {
+                    pill.classList.add('text-charcoal/75', 'hover:text-charcoal', 'hover:bg-blush/60');
+                    pill.classList.remove('bg-terracotta', 'text-white', 'shadow-sm');
+                }
+            });
+        }
+
+        // ---------------------------------------------------------
+        // 2. INTERACTIVE CAKE & CANDLE BLOW-OUT
+        // ---------------------------------------------------------
+        let candlesLit = true;
+
+        function blowOutCandles() {
+            if (!candlesLit) return;
+            candlesLit = false;
+
+            // Extinguish flames & show smoke puffs
+            [1, 2, 3].forEach(i => {
+                document.getElementById(`flame-${i}`).classList.add('blown-out');
+                const smoke = document.getElementById(`smoke-${i}`);
+                smoke.classList.remove('active');
+                void smoke.offsetWidth; // trigger reflow
+                smoke.classList.add('active');
+            });
+
+            // Update UI text & buttons
+            document.getElementById('wishPromptText').textContent = "✨ WISH SENT TO THE UNIVERSE ✨";
+            document.getElementById('cakeStatusHeading').textContent = "Happy Birthday, Shreyoshi! 🎉";
+            document.getElementById('blowCandlesBtn').classList.add('hidden');
+            document.getElementById('relightBtn').classList.remove('hidden');
+
+            // Trigger celebratory confetti burst
+            burstConfetti();
+        }
+
+        function relightCandles() {
+            candlesLit = true;
+            [1, 2, 3].forEach(i => {
+                document.getElementById(`flame-${i}`).classList.remove('blown-out');
+                document.getElementById(`smoke-${i}`).classList.remove('active');
+            });
+            document.getElementById('wishPromptText').textContent = "Close your eyes & make a wish";
+            document.getElementById('cakeStatusHeading').textContent = "Tap the candles to blow them out!";
+            document.getElementById('blowCandlesBtn').classList.remove('hidden');
+            document.getElementById('relightBtn').classList.add('hidden');
+        }
+
+        // ---------------------------------------------------------
+        // 3. MEMORIES GALLERY: SCRAPBOOK, STORY MODE & LIGHTBOX
+        // ---------------------------------------------------------
+        const memoriesData = [
+            {
+                src: '1000171426.jpg',
+                badge: 'Memory #01 • Festive Day',
+                title: 'Dressed to Impress ✨',
+                caption: 'Maroon kurta & that gorgeous teal saree—easily one of our sharpest, best-dressed moments together.',
+                rotateClass: ''
+            },
+            {
+                src: '1000171424.jpg',
+                badge: 'Memory #02 • Pure Chaos',
+                title: 'Partners in Crime 🥷',
+                caption: 'Proof that no matter how serious life gets, five minutes with you turns into unfiltered comedy.',
+                rotateClass: 'upright-selfie'
+            },
+            {
+                src: '1000171425.jpg',
+                badge: 'Memory #03 • Golden Hour',
+                title: 'Genuine Smiles ☀️',
+                caption: 'No special occasion needed—just good conversations, familiar company, and effortless friendship.',
+                rotateClass: ''
+            }
+        ];
+
+        let currentStoryIndex = 0;
+
+        function setGalleryMode(mode) {
+            const scrapbook = document.getElementById('scrapbookContainer');
+            const story = document.getElementById('storyContainer');
+            const btnScrapbook = document.getElementById('btnScrapbookView');
+            const btnStory = document.getElementById('btnStoryView');
+
+            if (mode === 'scrapbook') {
+                scrapbook.classList.remove('hidden');
+                story.classList.add('hidden');
+                btnScrapbook.classList.add('bg-white', 'text-charcoal', 'shadow-xs');
+                btnScrapbook.classList.remove('text-charcoal/70');
+                btnStory.classList.remove('bg-white', 'text-charcoal', 'shadow-xs');
+                btnStory.classList.add('text-charcoal/70');
+            } else {
+                scrapbook.classList.add('hidden');
+                story.classList.remove('hidden');
+                btnStory.classList.add('bg-white', 'text-charcoal', 'shadow-xs');
+                btnStory.classList.remove('text-charcoal/70');
+                btnScrapbook.classList.remove('bg-white', 'text-charcoal', 'shadow-xs');
+                btnScrapbook.classList.add('text-charcoal/70');
+                updateStorySlide(currentStoryIndex);
+            }
+        }
+
+        function updateStorySlide(index) {
+            const item = memoriesData[index];
+            const img = document.getElementById('storyImage');
+            img.src = item.src;
+            img.className = `w-full h-full object-cover transition-all duration-300 ${item.rotateClass}`;
+
+            document.getElementById('storyBadge').textContent = item.badge;
+            document.getElementById('storyTitle').textContent = item.title;
+            document.getElementById('storyCaption').textContent = item.caption;
+            document.getElementById('storyCounter').textContent = `${index + 1} of ${memoriesData.length}`;
+
+            [0, 1, 2].forEach(i => {
+                const bar = document.getElementById(`story-bar-${i}`);
+                bar.style.width = i <= index ? '100%' : '0%';
+            });
+        }
+
+        function nextStory() {
+            currentStoryIndex = (currentStoryIndex + 1) % memoriesData.length;
+            updateStorySlide(currentStoryIndex);
+        }
+
+        function prevStory() {
+            currentStoryIndex = (currentStoryIndex - 1 + memoriesData.length) % memoriesData.length;
+            updateStorySlide(currentStoryIndex);
+        }
+
+        function openLightbox(index) {
+            const item = memoriesData[index];
+            const modal = document.getElementById('lightboxModal');
+            const img = document.getElementById('lightboxImg');
+            img.src = item.src;
+            img.className = `w-full h-full object-cover ${item.rotateClass}`;
+            document.getElementById('lightboxTitle').textContent = item.title;
+            document.getElementById('lightboxDesc').textContent = item.caption;
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeLightbox() {
+            const modal = document.getElementById('lightboxModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // ---------------------------------------------------------
+        // 4. FRIENDSHIP MEMORY JAR NOTES
+        // ---------------------------------------------------------
+        const jarNotes = [
+            "“Still laughing about that ski-mask filter selfie—iconic behavior only.”",
+            "“Festive days hit different when we're both dressed up and actually taking decent photos!”",
+            "“Here’s a reminder that you’re one of the most genuine, grounded people I know.”",
+            "“No matter how long passes between catch-ups, the vibe never changes.”",
+            "“Wishing you a year filled with good food, zero stress, and non-stop wins!”",
+            "“To many more random hangouts, terrible jokes, and great memories ahead.”"
+        ];
+        let lastNoteIndex = -1;
+
+        function pullMemoryNote() {
+            let randomIndex;
+            do {
+                randomIndex = Math.floor(Math.random() * jarNotes.length);
+            } while (randomIndex === lastNoteIndex && jarNotes.length > 1);
+            lastNoteIndex = randomIndex;
+
+            const display = document.getElementById('jarNoteDisplay');
+            const textEl = document.getElementById('jarNoteText');
+
+            display.style.transform = 'scale(0.96)';
+            display.style.opacity = '0.5';
+
+            setTimeout(() => {
+                textEl.textContent = jarNotes[randomIndex];
+                display.style.transform = 'scale(1)';
+                display.style.opacity = '1';
+            }, 180);
+        }
+
+        // ---------------------------------------------------------
+        // 5. WAX-SEALED LETTER OPENING
+        // ---------------------------------------------------------
+        function openEnvelope() {
+            document.getElementById('sealPrompt').classList.add('hidden');
+            document.getElementById('letterContent').classList.add('open');
+            burstConfetti();
+        }
+
+        // ---------------------------------------------------------
+        // 6. CANVAS CONFETTI & FIREWORKS ENGINE
+        // ---------------------------------------------------------
+        const canvas = document.getElementById('fxCanvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let animationFrameId = null;
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        const palette = ['#D96B52', '#E6A935', '#F4A261', '#E76F51', '#2A9D8F', '#FFF8EE'];
+
+        function burstConfetti() {
+            const count = 95;
+            for (let i = 0; i < count; i++) {
+                particles.push({
+                    type: 'confetti',
+                    x: canvas.width * (0.2 + Math.random() * 0.6),
+                    y: canvas.height * 0.35,
+                    vx: (Math.random() - 0.5) * 14,
+                    vy: (Math.random() - 0.8) * 14 - 3,
+                    size: Math.random() * 7 + 4,
+                    color: palette[Math.floor(Math.random() * palette.length)],
+                    rotation: Math.random() * 360,
+                    vRot: (Math.random() - 0.5) * 12,
+                    alpha: 1,
+                    gravity: 0.28
+                });
+            }
+            startFxLoop();
+        }
+
+        function createFirework(x, y) {
+            const sparkCount = 60;
+            const color = palette[Math.floor(Math.random() * palette.length)];
+            for (let i = 0; i < sparkCount; i++) {
+                const angle = (Math.PI * 2 * i) / sparkCount;
+                const speed = Math.random() * 5.5 + 2;
+                particles.push({
+                    type: 'spark',
+                    x: x,
+                    y: y,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed,
+                    size: Math.random() * 3 + 2,
+                    color: color,
+                    alpha: 1,
+                    gravity: 0.08
+                });
+            }
+            startFxLoop();
+        }
+
+        function launchFireworksShow() {
+            for (let i = 0; i < 5; i++) {
+                setTimeout(() => {
+                    const rx = canvas.width * (0.2 + Math.random() * 0.6);
+                    const ry = canvas.height * (0.18 + Math.random() * 0.35);
+                    createFirework(rx, ry);
+                }, i * 380);
+            }
+        }
+
+        function startFxLoop() {
+            if (!animationFrameId) {
+                animateFx();
+            }
+        }
+
+        function animateFx() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i];
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += p.gravity;
+
+                if (p.type === 'confetti') {
+                    p.rotation += p.vRot;
+                    p.alpha -= 0.008;
+                    ctx.save();
+                    ctx.globalAlpha = Math.max(0, p.alpha);
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate((p.rotation * Math.PI) / 180);
+                    ctx.fillStyle = p.color;
+                    ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+                    ctx.restore();
+                } else {
+                    p.vx *= 0.97;
+                    p.vy *= 0.97;
+                    p.alpha -= 0.016;
+                    ctx.save();
+                    ctx.globalAlpha = Math.max(0, p.alpha);
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                    ctx.fillStyle = p.color;
+                    ctx.fill();
+                    ctx.restore();
+                }
+
+                if (p.alpha <= 0 || p.y > canvas.height + 30) {
+                    particles.splice(i, 1);
+                }
+            }
+
+            if (particles.length > 0) {
+                animationFrameId = requestAnimationFrame(animateFx);
+            } else {
+                animationFrameId = null;
+            }
+        }
+
+        // Gentle celebratory welcome burst on initial load
+        window.addEventListener('load', () => {
+            setTimeout(burstConfetti, 450);
+        });
+    </script>
+</body>
+</html>
